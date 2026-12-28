@@ -54,12 +54,12 @@ jobs:
           # plugin_habits_charts: yes
           # plugin_habits_trim: yes
 
-          # Recent activity (excluding "push" to avoid upstream PushEvent crash in lowlighter/metrics #1759/#1826)
-          plugin_activity: yes
-          plugin_activity_limit: 5
-          plugin_activity_load: 300
-          plugin_activity_days: 0
-          plugin_activity_filter: issue, pr, ref/create, ref/delete, release, review, comment, wiki, fork, star, public, member
+          # Recent activity (temporarily disabled: upstream lowlighter/metrics #1759/#1826 crashes on PushEvent even when "push" is excluded)
+          # plugin_activity: yes
+          # plugin_activity_limit: 5
+          # plugin_activity_load: 300
+          # plugin_activity_days: 0
+          # plugin_activity_filter: issue, pr, ref/create, ref/delete, release, review, comment, wiki, fork, star, public, member
 
           # LeetCode
           plugin_leetcode: yes
