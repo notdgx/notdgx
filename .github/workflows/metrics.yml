@@ -112,8 +112,9 @@ jobs:
 
       - name: Commit rendered metrics
         run: |
-          sudo mv /metrics_renders/metrics.*.svg ./
-          rm -f metrics.svg
+          mkdir -p assets/metrics
+          sudo mv /metrics_renders/metrics.*.svg assets/metrics/
+          rm -f metrics.svg assets/metrics/metrics.svg
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
