@@ -26,12 +26,13 @@ jobs:
           output_action: commit
           filename: metrics.svg
 
-          # Base sections
+          # Base sections and layout width ("large" renders at 960px instead of 480px; try "columns" for a 2-column layout)
           base: header, activity, community, repositories, metadata
+          config_display: large
 
-          # Isometric commit calendar
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
+          # Commit calendar (normal heatmap view)
+          plugin_calendar: yes
+          plugin_calendar_limit: 1
 
           # Languages activity
           plugin_languages: yes
@@ -45,20 +46,20 @@ jobs:
           plugin_topics_sort: stars
           plugin_topics_limit: 15
 
-          # Coding habits and activity
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_trim: yes
+          # Coding habits and activity (temporarily disabled: upstream lowlighter/metrics crashes on PushEvent without payload.commits)
+          # plugin_habits: yes
+          # plugin_habits_from: 200
+          # plugin_habits_days: 14
+          # plugin_habits_facts: yes
+          # plugin_habits_charts: yes
+          # plugin_habits_trim: yes
 
-          # Recent activity
+          # Recent activity (excluding "push" to avoid upstream PushEvent crash in lowlighter/metrics #1759/#1826)
           plugin_activity: yes
           plugin_activity_limit: 5
           plugin_activity_load: 300
-          plugin_activity_days: 14
-          plugin_activity_filter: all
+          plugin_activity_days: 0
+          plugin_activity_filter: issue, pr, ref/create, ref/delete, release, review, comment, wiki, fork, star, public, member
 
           # LeetCode
           plugin_leetcode: yes
